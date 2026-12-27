@@ -1,0 +1,41 @@
+# Troubleshooting and FAQ
+
+_Step 6 of 6 in the [reading order](README.md#reading-order)._
+
+## An enum has values but no `x-enum-varnames`
+
+A value in `enum` matched no member. This happens when something other than the enum's own JSON options writes the
+values: a converter on one property, or a schema transformer that rewrote `enum` before this one ran. Register
+`AddEnumSchemas()` after transformers that change enum values, or remove the property-level converter.
+
+## Descriptions are empty
+
+- Add `[Description("...")]` to the members, or
+- set `<GenerateDocumentationFile>true</GenerateDocumentationFile>` in the project that declares the enum, and write a
+  `/// <summary>` on each member. The `.xml` file must be published beside the assembly (the default for
+  `dotnet publish`).
+- A single-file app has no path for its assemblies, so only `[Description]` works there.
+
+## An enum sent as a number still has no values
+
+`ListIntegerValues` lists values only when the schema says `type: integer` and every member serializes to a number.
+Check that no string converter is registered for that enum.
+
+## Does it change how my API serializes enums?
+
+No. It only edits the OpenAPI document. Values in the document are produced by your own JSON options.
+
+## Does it work with Swashbuckle?
+
+No. It is a transformer for `Microsoft.AspNetCore.OpenApi`, the generator built into ASP.NET Core 9 and later.
+
+## Is it safe for Native AOT?
+
+Yes. Names and values come from `Enum` APIs and your `JsonTypeInfo`. Descriptions read the enum's fields; if trimming
+removed a field, that member just has no description.
+
+---
+
+<!-- nav -->
+- [Documentation home](README.md)
+- Previous: [API reference](reference.md)

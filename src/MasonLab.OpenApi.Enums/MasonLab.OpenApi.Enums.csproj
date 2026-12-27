@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <PackageId>MasonLab.OpenApi.Enums</PackageId>
+    <Description>Better enum schemas for Microsoft.AspNetCore.OpenApi: options.AddEnumSchemas() states the missing type of every enum, and adds x-enum-varnames and x-enum-descriptions (from [Description] or XML comments) so Scalar, Swagger UI, NSwag, Kiota and openapi-generator show member names and descriptions instead of bare values.</Description>
+    <PackageTags>openapi;aspnetcore;enum;x-enum-varnames;x-enum-descriptions;x-enumNames;scalar;nswag;openapi-generator;minimal-api</PackageTags>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- PrivateAssets="none": an app that installs only this package gets Microsoft.AspNetCore.OpenApi with its build
+         targets, as if it had installed it itself. -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" PrivateAssets="none" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.OpenApi.Enums.Tests" />
+  </ItemGroup>
+</Project>

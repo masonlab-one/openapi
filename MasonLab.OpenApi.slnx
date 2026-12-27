@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.OpenApi.Enums/MasonLab.OpenApi.Enums.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.OpenApi.Enums.Tests/MasonLab.OpenApi.Enums.Tests.csproj" />
+  </Folder>
+</Solution>
