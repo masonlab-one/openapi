@@ -13,8 +13,9 @@ values: a converter on one property, or a schema transformer that rewrote `enum`
 - Add `[Description("...")]` to the members, or
 - set `<GenerateDocumentationFile>true</GenerateDocumentationFile>` in the project that declares the enum, and write a
   `/// <summary>` on each member. The `.xml` file must be published beside the assembly (the default for
-  `dotnet publish`).
-- A single-file app has no path for its assemblies, so only `[Description]` works there.
+  `dotnet publish`), or in a single-file app's folder.
+- Check that your Dockerfile or deploy step keeps the `.xml` files. If it can't, use `[Description]`, which is compiled
+  into the assembly.
 
 ## An enum sent as a number still has no values
 
