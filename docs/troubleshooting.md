@@ -21,9 +21,15 @@ values: a converter on one property, or a schema transformer that rewrote `enum`
 `ListIntegerValues` lists values only when the schema says `type: integer` and every member serializes to a number.
 Check that no string converter is registered for that enum.
 
+## The document says `integer`, but my controllers send names
+
+The string enum converter is set only through `AddJsonOptions`, which the OpenAPI document does not read. Add it with
+`ConfigureHttpJsonOptions` as well. See [Apps with controllers](getting-started.md#apps-with-controllers).
+
 ## Does it change how my API serializes enums?
 
-No. It only edits the OpenAPI document. Values in the document are produced by your own JSON options.
+No. It only edits the OpenAPI document. Values in the document are produced by the options set with
+`ConfigureHttpJsonOptions`.
 
 ## Does it work with Swashbuckle?
 

@@ -32,6 +32,26 @@ flowchart LR
 
 Tools that do not know an extension ignore it, so turning on more than you need does no harm beyond a larger document.
 
+## What changes in a generated client
+
+Turning the transformer on changes what client generators emit, so regenerate and review your clients once:
+
+- **Member names.** With `x-enum-varnames` (or `x-enumNames`), generators name constants after the C# members
+  (`Frequency.Daily`) instead of inventing names from the values.
+- **The enum's type.** An enum schema that had no `type` gets `string` or `integer`. Generators that typed it `any` or
+  `unknown` now emit a proper union or enum.
+- **Nullable enums.** The generator sometimes puts `null` into the shared enum schema, such as when a property is a
+  list of the nullable enum (`List<Frequency?>`). The schema then gets `type: [string, null]` and the name `Null` for
+  that value, and a generator such as Orval types the enum itself as nullable everywhere
+  (`'Daily' | 'Weekly' | 'Monthly' | null`). To keep such schemas untyped, as the generator wrote them, turn the typing
+  off:
+
+```csharp
+builder.Services.AddOpenApi(options => options.AddEnumSchemas(enums => enums.TypeNullableEnums = false));
+```
+
+## The description list
+
 The description list looks like this, after the enum's own summary:
 
 ```text

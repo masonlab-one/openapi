@@ -51,4 +51,15 @@ public sealed class XmlDocumentationTests
             File.Delete(path);
         }
     }
+
+    [Theory]
+    [InlineData("/app/Api.dll", "Api", "/app/", "/app/Api.xml")]
+    [InlineData("", "Api", "/app/", "/app/Api.xml")]
+    [InlineData(null, "Api", null, null)]
+    [InlineData("", null, "/app/", null)]
+    public void The_file_is_beside_the_assembly_or_in_the_base_directory_of_a_bundle(
+        string? location, string? name, string? baseDirectory, string? expected)
+    {
+        Assert.Equal(expected, XmlDocumentation.PathOf(location, name, baseDirectory));
+    }
 }

@@ -38,3 +38,6 @@ public enum ExportFormat
 }
 
 public sealed record Report(Frequency Frequency, Priority Priority, ExportFormat Format, Frequency? Fallback);
+
+/// <summary>A list that may hold gaps, so its items are a nullable enum.</summary>
+public sealed record Schedule(IReadOnlyList<Frequency?> Slots);

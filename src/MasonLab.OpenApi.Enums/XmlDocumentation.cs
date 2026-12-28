@@ -9,7 +9,8 @@ namespace MasonLab.OpenApi.Enums;
 
 /// <summary>
 /// Member summaries from the XML documentation file the compiler writes beside an assembly
-/// (<c>GenerateDocumentationFile</c>). An assembly without one, or loaded from a single-file bundle, has none.
+/// (<c>GenerateDocumentationFile</c>). For an assembly loaded from a single-file bundle, the file is looked for in the
+/// app's base directory, where <c>dotnet publish</c> leaves it. An assembly without one has none.
 /// </summary>
 internal static class XmlDocumentation
 {
@@ -26,17 +27,25 @@ internal static class XmlDocumentation
     [UnconditionalSuppressMessage(
         "SingleFile",
         "IL3000",
-        Justification = "An assembly in a single-file bundle has an empty Location, which means no documentation file.")]
+        Justification = "An assembly in a single-file bundle has an empty Location; its file is then looked for by name.")]
     private static IReadOnlyDictionary<string, string> Load(Assembly assembly)
     {
-        var location = assembly.Location;
-        if (string.IsNullOrEmpty(location))
+        var path = PathOf(assembly.Location, assembly.GetName().Name, AppContext.BaseDirectory);
+        return path is not null && File.Exists(path) ? Parse(path) : new Dictionary<string, string>();
+    }
+
+    /// <summary>
+    /// Where the documentation file of an assembly is: beside <paramref name="location"/>, or, for a bundled assembly
+    /// with no location, <c>{name}.xml</c> in <paramref name="baseDirectory"/>. Null when neither is known.
+    /// </summary>
+    internal static string? PathOf(string? location, string? name, string? baseDirectory)
+    {
+        if (!string.IsNullOrEmpty(location))
         {
-            return new Dictionary<string, string>();
+            return Path.ChangeExtension(location, ".xml");
         }
 
-        var path = Path.ChangeExtension(location, ".xml");
-        return File.Exists(path) ? Parse(path) : new Dictionary<string, string>();
+        return string.IsNullOrEmpty(name) || string.IsNullOrEmpty(baseDirectory) ? null : Path.Combine(baseDirectory, name + ".xml");
     }
 
     /// <summary>Every <c>F:</c> member's summary in the file at <paramref name="path"/>; unreadable files give none.</summary>
