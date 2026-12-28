@@ -7,6 +7,25 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
+### Added
+
+- `EnumSchemaOptions.TypeNullableEnums` (default `true`): turn it off to leave an enum schema that lists `null`
+  untyped, so a generated client keeps the enum itself non-nullable.
+
+### Changed
+
+- The DLL no longer carries the unused XML-comment code that the OpenAPI source generator wrote into it.
+- In a single-file app, XML descriptions are read from `{assembly}.xml` in the app's folder.
+
+### Documentation
+
+- How to use the package in an app with controllers: the OpenAPI document reads `ConfigureHttpJsonOptions`, not
+  `AddJsonOptions`, so string enum converters belong in both.
+- What turning the transformer on changes in a generated client, nullable enums included.
+- Which ways of shipping an app keep the XML descriptions, and why `[Description]` is the safe choice.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

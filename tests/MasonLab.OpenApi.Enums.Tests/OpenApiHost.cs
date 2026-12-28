@@ -14,7 +14,8 @@ internal static class OpenApiHost
 {
     public static async Task<JsonObject> SchemasAsync(
         Action<Microsoft.AspNetCore.OpenApi.OpenApiOptions>? openApi,
-        Action<JsonSerializerOptions>? json = null)
+        Action<JsonSerializerOptions>? json = null,
+        bool nullableItems = false)
     {
         var builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.UseTestServer();
@@ -22,7 +23,14 @@ internal static class OpenApiHost
         builder.Services.AddOpenApi(options => openApi?.Invoke(options));
         await using var app = builder.Build();
         app.MapOpenApi();
+        if (nullableItems)
+        {
+            // A list of a nullable enum makes the generator add null to the shared enum schema.
+            app.MapGet("/schedule", () => new Schedule([Frequency.Daily, null]));
+        }
+
         app.MapGet("/report", () => new Report(Frequency.Daily, Priority.Normal, ExportFormat.Csv, null));
+
         await app.StartAsync(TestContext.Current.CancellationToken);
         using var client = app.GetTestClient();
         var text = await client.GetStringAsync(new Uri("/openapi/v1.json", UriKind.Relative), TestContext.Current.CancellationToken);
@@ -37,5 +45,5 @@ internal static class OpenApiHost
         options.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
 
     public static string[] Strings(JsonNode? node) =>
-        [.. node!.AsArray().Select(item => item?.GetValueKind() == JsonValueKind.Null ? "null" : item!.ToJsonString().Trim('"'))];
+        [.. node!.AsArray().Select(item => item is null || item.GetValueKind() == JsonValueKind.Null ? "null" : item.ToJsonString().Trim('"'))];
 }

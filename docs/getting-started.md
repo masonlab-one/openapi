@@ -52,6 +52,31 @@ Open `/openapi/v1.json` and look at an enum under `components.schemas`:
 Descriptions come from `[Description("...")]` on a member, or from its `/// <summary>` when the project sets
 `<GenerateDocumentationFile>true</GenerateDocumentationFile>`.
 
+## Apps with controllers
+
+ASP.NET Core has two sets of JSON options. Controllers send JSON with the ones from `AddJsonOptions`. The OpenAPI
+document is always built from the ones in `ConfigureHttpJsonOptions`, for controllers too. If you add a string enum
+converter only through `AddJsonOptions`, the API sends `"High"` while the document says `integer`.
+
+Give both the same settings:
+
+```csharp
+static void ConfigureJson(JsonSerializerOptions json) =>
+    json.Converters.Add(new JsonStringEnumConverter());
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options => ConfigureJson(options.JsonSerializerOptions));   // what controllers send
+builder.Services.ConfigureHttpJsonOptions(options =>
+    ConfigureJson(options.SerializerOptions));                                  // what the document describes
+```
+
+Or put the converter on the enum itself, which both read:
+
+```csharp
+[JsonConverter(typeof(JsonStringEnumConverter<Priority>))]
+public enum Priority { Low = 1, Normal = 5, High = 10 }
+```
+
 ---
 
 <!-- nav -->

@@ -67,7 +67,7 @@ public sealed class EnumSchemaTransformer : IOpenApiSchemaTransformer
             schema.Enum = [.. Distinct(members).Select(member => member.Value.DeepClone())];
         }
 
-        if (_options.AddMissingType && schema.Type is null)
+        if (_options.AddMissingType && schema.Type is null && (_options.TypeNullableEnums || !schema.Enum.Any(value => value is null)))
         {
             schema.Type = TypeOf(schema.Enum);
         }

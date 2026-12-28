@@ -15,6 +15,7 @@ Namespace `MasonLab.OpenApi.Enums`.
 | Property | Default | What it does |
 | --- | --- | --- |
 | `AddMissingType` | `true` | Sets `type` (`string`, `integer`, with `null` when listed) on an enum schema that has none. |
+| `TypeNullableEnums` | `true` | With `AddMissingType`, also types a schema whose values include `null`. Turn off to leave those untyped. |
 | `ListIntegerValues` | `true` | Lists the distinct values of an enum sent as a number. |
 | `AddVarNames` | `true` | Adds `x-enum-varnames`. |
 | `AddDescriptions` | `true` | Adds `x-enum-descriptions` when at least one member has a description. |

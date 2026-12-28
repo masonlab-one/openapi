@@ -21,4 +21,11 @@
     <IsPackable>false</IsPackable>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
+  <!-- The OpenAPI package's source generator writes XML-comment transformers for any project that references it. A
+       library never calls AddOpenApi, so that code would ship unused: leave the generator out of the build. -->
+  <Target Name="RemoveOpenApiSourceGenerator" BeforeTargets="CoreCompile" Condition="'$(IsPackable)' == 'true'">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="'%(Filename)' == 'Microsoft.AspNetCore.OpenApi.SourceGenerators'" />
+    </ItemGroup>
+  </Target>
 </Project>

@@ -8,8 +8,8 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <!-- PrivateAssets="none": an app that installs only this package gets Microsoft.AspNetCore.OpenApi with its build
-         targets, as if it had installed it itself. -->
+    <!-- PrivateAssets="none": NuGet passes the OpenAPI source generator on to apps whatever this says, and the generated
+         code only compiles with the package's build targets. So both flow, as if the app had installed it itself. -->
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" PrivateAssets="none" />
   </ItemGroup>
   <ItemGroup>

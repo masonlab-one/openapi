@@ -13,6 +13,14 @@ public sealed class EnumSchemaOptions
     public bool AddMissingType { get; set; } = true;
 
     /// <summary>
+    /// With <see cref="AddMissingType"/>, also types an enum schema whose values include <c>null</c>, as
+    /// <c>[string, null]</c> or <c>[integer, null]</c>. The generator can put <c>null</c> into the shared enum schema, such
+    /// as when a property is a list of the nullable enum, and a generated client then types the enum itself as nullable
+    /// everywhere. Turn it off to leave such schemas untyped, as the generator writes them.
+    /// </summary>
+    public bool TypeNullableEnums { get; set; } = true;
+
+    /// <summary>
     /// Lists the values of an enum sent as a number, which the generator describes only as an integer, so the other
     /// extensions have values to name.
     /// </summary>

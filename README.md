@@ -41,6 +41,9 @@ dotnet add package MasonLab.OpenApi.Enums
 
 Targets .NET 10 and .NET 11, with the `Microsoft.AspNetCore.OpenApi` version that matches each. Trim- and AOT-safe.
 
+The package brings `Microsoft.AspNetCore.OpenApi` with all its assets, as if you had installed it yourself. That
+includes its source generator, which runs in your app's build and adds your XML comments to the document.
+
 ## What it adds
 
 | Part | Default | Read by |
@@ -55,6 +58,13 @@ Targets .NET 10 and .NET 11, with the `Microsoft.AspNetCore.OpenApi` version tha
 Values are matched to members by serializing each member with your API's own JSON options, so a naming policy,
 `JsonStringEnumMemberName` or a custom converter stays in step. A value that matches no member leaves the schema
 without names rather than with wrong ones.
+
+## Using controllers
+
+ASP.NET Core builds the OpenAPI document from the options set with `ConfigureHttpJsonOptions`, also for controllers. A
+converter added only through `AddControllers().AddJsonOptions(...)` changes the responses but not the document, so set
+it in both places. See
+[Apps with controllers](https://docs.masonlab.one/packages/openapi/getting-started/#apps-with-controllers).
 
 ## Documentation
 

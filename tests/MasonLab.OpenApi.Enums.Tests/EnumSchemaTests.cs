@@ -126,4 +126,21 @@ public sealed class EnumSchemaTests
         Assert.Null(EnumSchemaTransformer.Match([JsonValue.Create("Weekly")], members));
         Assert.Single(EnumSchemaTransformer.Match([JsonValue.Create("Daily")], members)!);
     }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task A_list_of_a_nullable_enum_types_the_shared_schema_only_when_asked(bool typeNullable)
+    {
+        var schemas = await OpenApiHost.SchemasAsync(
+            options => options.AddEnumSchemas(enums => enums.TypeNullableEnums = typeNullable),
+            OpenApiHost.StringEnums,
+            nullableItems: true);
+
+        var frequency = schemas["Frequency"]!;
+        Assert.Equal(["Daily", "Weekly", "Monthly", "null"], OpenApiHost.Strings(frequency["enum"]));
+        Assert.Equal(typeNullable ? ["null", "string"] : null, frequency["type"] is { } type ? OpenApiHost.Strings(type) : null);
+        Assert.Equal(["Daily", "Weekly", "Monthly", "Null"], OpenApiHost.Strings(frequency["x-enum-varnames"]));
+        Assert.Equal("string", schemas["Priority"]!["type"]!.GetValue<string>());
+    }
 }
