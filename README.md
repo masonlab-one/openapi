@@ -27,7 +27,7 @@ builder.Services.AddOpenApi(options => options.AddEnumSchemas());
 ```json
 "Priority": {
   "type": "integer",
-  "enum": [1, 5, 10],
+  "enum": [0, 5, 10],
   "x-enum-varnames": ["Low", "Normal", "High"],
   "x-enum-descriptions": ["", "The default.", ""]
 }
@@ -58,6 +58,11 @@ includes its source generator, which runs in your app's build and adds your XML 
 Values are matched to members by serializing each member with your API's own JSON options, so a naming policy,
 `JsonStringEnumMemberName` or a custom converter stays in step. A value that matches no member leaves the schema
 without names rather than with wrong ones.
+
+XML comment summaries are read at run time from the `.xml` file beside each assembly. `dotnet publish` copies it, and
+a single-file app finds it in its own folder. An image or deploy step that leaves the `.xml` files out serves the
+document without those descriptions. `[Description]` is compiled in and shows everywhere; see
+[Names and descriptions](https://docs.masonlab.one/packages/openapi/flows/names-and-descriptions/).
 
 ## Using controllers
 

@@ -74,7 +74,7 @@ Or put the converter on the enum itself, which both read:
 
 ```csharp
 [JsonConverter(typeof(JsonStringEnumConverter<Priority>))]
-public enum Priority { Low = 1, Normal = 5, High = 10 }
+public enum Priority { Low = 0, Normal = 5, High = 10 }
 ```
 
 ---

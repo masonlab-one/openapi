@@ -7,6 +7,11 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+### Documentation
+
+- The README says where XML descriptions are read from, and that a deploy step that drops the `.xml` files loses them.
+- The sample enum starts at 0, the same as the Lookups samples.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
